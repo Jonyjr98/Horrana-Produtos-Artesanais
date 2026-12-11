@@ -1,0 +1,6 @@
+{
+  "name": "Horrana, Produtos Artesanais",
+  "description": "Padaria artesanal contemporânea: pães de fermentação natural, viennoiserie e doces com agendamento direto pelo WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
