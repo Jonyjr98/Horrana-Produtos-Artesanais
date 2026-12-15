@@ -1,23 +1,8 @@
 import { CartItem, Product, ScheduleData } from '../types';
 import { BAKERY_INFO } from '../data/products';
 
-const PHONE_STORAGE_KEY = 'horrana_whatsapp_number';
-
 export function getBakeryWhatsApp(): string {
-  if (typeof window !== 'undefined') {
-    const saved = localStorage.getItem(PHONE_STORAGE_KEY);
-    if (saved && saved.trim().length >= 10) {
-      return saved.replace(/\D/g, '');
-    }
-  }
-  return BAKERY_INFO.defaultPhone;
-}
-
-export function setBakeryWhatsApp(phone: string): void {
-  if (typeof window !== 'undefined') {
-    const cleaned = phone.replace(/\D/g, '');
-    localStorage.setItem(PHONE_STORAGE_KEY, cleaned);
-  }
+  return BAKERY_INFO.defaultPhone.replace(/\D/g, '');
 }
 
 /**
