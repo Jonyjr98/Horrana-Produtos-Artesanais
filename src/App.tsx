@@ -1,3 +1,8 @@
+declare global {
+  interface Window {
+    gtag?: (...args: any[]) => void;
+  }
+}
 import { useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
