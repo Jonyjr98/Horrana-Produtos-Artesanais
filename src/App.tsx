@@ -1,8 +1,4 @@
-declare global {
-  interface Window {
-    gtag?: (...args: any[]) => void;
-  }
-}
+
 import { useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -16,6 +12,11 @@ import { Footer } from './components/Footer';
 import { CartItem, Product } from './types';
 import { Check } from 'lucide-react';
 
+declare global {
+  interface Window {
+    gtag?: (...args: any[]) => void;
+  }
+}
 export default function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -40,28 +41,7 @@ export default function App() {
       }
       export function SeuComponenteDoBotao() {
 
-  const handleWhatsAppClick = () => {
-    if (typeof window !== 'undefined' && window.gtag) {
-      window.gtag('event', 'generate_lead', {
-        event_category: 'Contato',
-        event_label: 'Botão WhatsApp Landing Page',
-        value: 1,
-      });
-    }
-  };
-
-  return (
-     <a
-      href="[suspicious link removed]."
-      target="_blank"
-      rel="noreferrer"
-      onClick={handleWhatsAppClick}
-      className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-xl flex items-center justify-center gap-2"
-    >
-      Falar no WhatsApp
-    </a>
-  );
-}
+  
       return [...prev, { product, quantity: 1 }];
     });
     showToast(`"${product.name}" adicionado à sacola!`);
