@@ -11,11 +11,6 @@ import { Footer } from './components/Footer';
 import { CartItem, Product } from './types';
 import { Check } from 'lucide-react';
 
-declare global {
-  interface Window {
-    gtag?: (...args: any[]) => void;
-  }
-}
 export default function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
