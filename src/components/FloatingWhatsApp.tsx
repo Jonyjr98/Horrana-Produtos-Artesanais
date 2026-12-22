@@ -2,6 +2,37 @@ import React, { useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 import { createGeneralWhatsAppLink } from '../utils/whatsapp';
 
+declare global {
+  interface Window {
+    gtag?: (...args: any[]) => void;
+  }
+}
+
+export const FloatingWhatsApp = () => {
+
+  // 2. Função que dispara o evento para o Analytics
+  const handleWhatsAppClick = () => {
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', 'generate_lead', {
+        event_category: 'Contato',
+        event_label: 'Botão Flutuante WhatsApp',
+        value: 1,
+      });
+    }
+  };
+
+  return (
+    <a
+      href="https://wa.me/seu-numero"
+      target="_blank"
+      rel="noreferrer"
+      onClick={handleWhatsAppClick} // 3. Vincula o clique aqui!
+      className="..."
+    >
+      {/* Ícone e conteúdo do botão */}
+    </a>
+  );
+};
 export const FloatingWhatsApp: React.FC = () => {
   const [bubbleDismissed, setBubbleDismissed] = useState(false);
   const whatsAppUrl = createGeneralWhatsAppLink();
