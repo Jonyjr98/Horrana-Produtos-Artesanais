@@ -37,7 +37,7 @@ export default function App() {
 
   
       return [...prev, { product, quantity: 1 }];
-    });
+    
     showToast(`"${product.name}" adicionado à sacola!`);
   };
 
