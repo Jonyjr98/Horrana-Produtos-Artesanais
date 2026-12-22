@@ -40,7 +40,7 @@ export default function App() {
     
     showToast(`"${product.name}" adicionado à sacola!`);
   };
-
+    }
   const handleUpdateQuantity = (productId: string, delta: number) => {
     setCartItems((prev) =>
       prev
